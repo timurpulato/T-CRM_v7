@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "chat": {
+      "title": "Chat",
+      "description": "Represents a conversation with a user.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "username": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "platform": { "type": "string", "enum": ["telegram"] },
+        "unreadCount": { "type": "number", "default": 0 },
+        "leadId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "operator": {
+      "title": "Operator",
+      "description": "A staff member who manages leads.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "age": { "type": "string", "description": "Age of the operator" },
+        "address": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "operator", "manager"] },
+        "activeLeads": { "type": "number" },
+        "wonLeads": { "type": "number" }
+      }
+    },
+    "user": {
+      "title": "User Profile",
+      "description": "User profile information stored upon registration.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "age": { "type": "string", "description": "Age of the user" },
+        "address": { "type": "string" },
+        "role": { "type": "string" },
+        "isComplete": { "type": "boolean" }
+      }
+    },
+    "lead": {
+      "title": "Lead",
+      "description": "A sales prospect.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "age": { "type": "string", "description": "Age of the lead" },
+        "direction": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "negotiating", "won", "lost", "interview"] },
+        "platform": { "type": "string", "enum": ["telegram", "facebook_form", "manual", "facebook", "webhook"] },
+        "operatorId": { "type": "string" },
+        "operatorName": { "type": "string" },
+        "comment": { "type": "string" },
+        "source": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users": { "schema": "user", "description": "User profiles." },
+    "chats": { "schema": "chat", "description": "Conversations list." },
+    "leads": { "schema": "lead", "description": "Sales leads." },
+    "operators": { "schema": "operator", "description": "Staff list." },
+    "bot_states": { "schema": "object", "description": "Telegram bot conversation states." }
+  }
+}
